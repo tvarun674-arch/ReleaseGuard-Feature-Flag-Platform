@@ -1,0 +1,18 @@
+>>> from flags import *
+>>> f = Flags()
+>>> f.publish("prod", "search", Rule(0, allow=("tester",)), "Dev", 0)
+1
+>>> f.enabled("prod", "search", "tester")
+True
+>>> f.enabled("dev", "search", "tester")
+False
+>>> f.publish("prod", "search", Rule(100, True), "Ops", 1)
+2
+>>> f.enabled("prod", "search", "tester")
+False
+>>> f.rollback("prod", "search", 1, "Ops", 2)
+3
+>>> f.publish("prod", "search", Rule(50), "Dev", 2)
+Traceback (most recent call last):
+...
+ValueError: Version conflict
